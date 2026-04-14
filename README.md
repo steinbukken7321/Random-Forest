@@ -1,45 +1,48 @@
-# 🌲 Classificação de Risco de Crédito com Random Forest
+# 🤖 Classificação e Comparação de Modelos
 
-Este projeto utiliza o algoritmo **Random Forest** para classificar perfis de crédito como "bom" ou "ruim". O objetivo é comparar o desempenho de um modelo de conjunto (*ensemble*) com uma base de regressão logística e identificar quais variáveis são mais críticas para a análise de risco.
+Este repositório reúne implementações de Aprendizagem Supervisionada aplicadas a dois cenários distintos. O diferencial deste projeto é a aplicação do algoritmo Random Forest para a análise de risco financeiro, comparando-o com outros modelos de classificação no domínio da saúde.
 
-## 📊 O Dataset
+## 📊 Estrutura dos Experimentos
 
-Foi utilizado o **Statlog (German Credit Data)**, obtido via biblioteca `ucimlrepo`.
+### 1. Risco de Crédito (Foco em Random Forest)
+Nesta seção, o objetivo foi prever o risco de crédito (Bom/Ruim) utilizando o dataset **Statlog (German Credit Data)**. 
+* **Modelo Principal:** Random Forest Classifier.
+* **Objetivo:** Identificar se um modelo de conjunto (*ensemble*) supera a base de regressão logística na detecção de inadimplência e quais variáveis socioeconômicas são mais críticas para o risco.
 
-* **Instâncias**: 1000.
-* **Atributos**: 20 (incluindo idade, histórico de crédito, valor do empréstimo e ocupação).
-* **Objetivo**: Classificar o alvo `class` (1 = Bom, 2 = Ruim).
+### 2. Diagnóstico de Saúde (Comparativo de Modelos)
+Utilizando o dataset **Breast Cancer Wisconsin**, foi realizada uma comparação entre diferentes arquiteturas para classificação binária (Maligno/Benigno):
+* **Decision Tree:** Para visualização de regras de decisão simples.
+* **SVM (Support Vector Machines):** Para encontrar a melhor margem de separação entre as classes.
+* **Random Forest:** Aplicado aqui também para validar sua performance em dados médicos.
 
-## 🛠️ Pipeline de Desenvolvimento
+## 🧠 Modelos Implementados
+* **Decision Tree:** Regras de decisão intuitivas aplicadas ao dataset de saúde.
+* **Random Forest:** **O modelo central do teste de crédito**, também validado no dataset de saúde.
+* **SVM:** Focado na separação complexa de dados no dataset de saúde.
+* **Logistic Regression:** Utilizado como *baseline* (ponto de partida) no modelo de crédito.
 
-O código presente no notebook `randomforestclassifier.py` executa as seguintes etapas:
+## 🛠️ Arquivos no Repositório
+* `randomforestclassifier.py`: Script focado exclusivamente na **análise de risco de crédito** com Random Forest.
+* `DecisionTreee_Random_Forest_SVM.ipynb`: Notebook comparativo explorando múltiplos algoritmos no contexto de diagnóstico médico.
 
-1. **Pré-processamento**: Conversão de variáveis categóricas via *One-Hot Encoding* e normalização dos dados com *StandardScaler*.
-2. **Treinamento**: Implementação dos modelos **Logistic Regression** e **Random Forest Classifier**.
-3. **Avaliação**: Uso de métricas como Acurácia, *Precision*, *Recall* e Matriz de Confusão para medir a performance.
-4. **Importância das Features**: Extração das variáveis que mais impactam na decisão do modelo.
+## 📈 Pipeline de Desenvolvimento
+1.  **Pré-processamento:** Conversão de variáveis categóricas via *One-Hot Encoding* e normalização com *StandardScaler*.
+2.  **Treinamento:** Divisão rigorosa em conjuntos de treino e teste.
+3.  **Avaliação:** Uso de métricas como Acurácia, *Precision*, *Recall* e Matriz de Confusão.
+4.  **Importância das Features:** Extração das variáveis que mais impactam na decisão (especialmente no modelo de crédito).
 
 ## 🚀 Como Executar
-
 1. Clone o repositório:
 ```bash
-git clone https://github.com/seu-usuario/nome-do-repositorio.git
-
+git clone https://github.com/seu-usuario/ml-classification-models.git
 ```
-
-2. Instale as dependências necessárias:
+2. Instale as dependências:
 ```bash
 pip install pandas scikit-learn seaborn matplotlib ucimlrepo
-
 ```
 
-3. Abra o arquivo `randomforestclassifier.py` em seu ambiente Jupyter ou Google Colab e execute as células.
-
 ## 💻 Tecnologias
-
 * **Python**
 * **Scikit-learn**
 * **Pandas**
-* **Seaborn/Matplotlib**
-
----
+* **Seaborn & Matplotlib**
